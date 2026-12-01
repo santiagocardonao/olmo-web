@@ -9,7 +9,8 @@ const { lang } = Astro.props;
 const b = HOME[lang].big;
 // Título y cuerpo se leen como un solo bloque; cada palabra se enciende al pasar la línea de lectura.
 // Un salto de línea en el cuerpo (\n) abre un párrafo nuevo dentro del bloque.
-const lines = `${plain(b.h2)} ${b.body}`.split('\n').map((l) => l.trim().split(/\s+/));
+// El título va en su propia línea (salto simple, sin espacio extra) y el cuerpo empieza debajo.
+const lines = [plain(b.h2), ...b.body.split('\n')].map((l) => l.trim().split(/\s+/));
 /**
  * Íconos propios de los 4 pasos, trazo fino de 1.5 sobre 40×40, con un solo acento violeta:
  * hipótesis = embudo con la fuga; experimento = un camino que se parte en A y B;
@@ -28,7 +29,7 @@ const ICONS = [
     <p class="sr-only">{b.body}</p>
     <p class="stmt-text" aria-hidden="true" data-words>
       {lines.map((ws, i) => (
-        <>{i > 0 && <span class="stmt-br" />}{ws.map((w) => <><span class="w">{w}</span>{' '}</>)}</>
+        <>{i > 0 && <span class={i === 1 ? 'stmt-br line' : 'stmt-br'} />}{ws.map((w) => <><span class="w">{w}</span>{' '}</>)}</>
       ))}
     </p>
     <ol class="stmt-steps" data-fade>
@@ -48,6 +49,7 @@ const ICONS = [
     color: var(--tinta); text-wrap: pretty;
   }
   .stmt-br { display: block; height: .6em; }
+  .stmt-br.line { height: 0; }
   .stmt-steps {
     display: grid; gap: 0; margin-top: clamp(56px, 7vw, 104px);
   }
