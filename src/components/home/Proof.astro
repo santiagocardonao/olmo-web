@@ -1,0 +1,56 @@
+---
+import { LINKS, type Lang } from '../../config';
+import { HOME } from '../../i18n/home';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const h = HOME[lang].hero;
+const ui = HOME[lang].ui;
+// "(internal data)" se separa para mostrarlo como nota al pie.
+const split = (k: string) => { const m = k.match(/^(.*?)\s*(\([^)]*\))$/); return m ? [m[1], m[2]] : [k, '']; };
+---
+<!-- Cifras de silBe: van debajo de "Lo que hago", sobre el mismo fondo oscuro. -->
+<section class="proof band-dark" aria-label={lang === 'es' ? 'Resultados' : 'Results'} data-dark>
+  <div class="wrap">
+    <ul class="proof-stats">
+      {h.stats.map((s) => {
+        const [k, note] = split(s.k);
+        return (
+          <li data-fade>
+            <span class="ps-v tnum">{s.v}{note && <span class="ps-ast" aria-hidden="true">*</span>}</span>
+            <span class="ps-k">{k}{note && <span class="sr-only"> {note}</span>}</span>
+          </li>
+        );
+      })}
+    </ul>
+    <div class="proof-foot">
+      <p class="proof-note" aria-hidden="true">{lang === 'es' ? '* Datos internos de silBe' : '* Internal silBe data'}</p>
+      <p class="proof-press">
+        <a class="tlink under" href={LINKS.forbes} target="_blank" rel="noopener">{h.press} ↗<span class="sr-only"> {ui.newTab}</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proof { padding-block: 0 var(--sec-y); }
+  .proof-stats { display: grid; gap: 44px; }
+  @media (min-width: 768px) { .proof-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 30px; } }
+  /* Cifras centradas en su columna; todo el texto en blanco, la nota "(datos internos)" solo más pequeña. */
+  .proof-stats li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+  .ps-v { font: 400 40px/1 var(--f-logo); letter-spacing: -0.02em; color: #fff; }
+  .ps-ast { font: 400 .5em/1 var(--f-sans); vertical-align: super; margin-left: 2px; color: #ffffffb3; }
+  @media (min-width: 768px) { .ps-v { font-size: 48px; } }
+  .ps-k { font: 400 var(--t-sm)/1.5 var(--f-sans); color: #fff; max-width: 32ch; }
+  /* Pie de las cifras: la nota del asterisco y la fuente de Forbes. Centradas en móvil; en escritorio, nota a la izquierda y Forbes a la derecha. */
+  .proof-foot { margin-top: clamp(36px, 3vw, 40px); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .proof-note { font: 400 var(--t-xs)/1.5 var(--f-sans); color: #fff; }
+  .proof-press { font: 400 var(--t-sm)/1.5 var(--f-sans); color: #fff; }
+  @media (min-width: 768px) {
+    .proof-foot { flex-direction: row; justify-content: space-between; align-items: baseline; text-align: left; }
+    .proof-press { text-align: right; }
+  }
+  .proof-press .tlink { color: #fff; }
+  .proof-press .tlink { font-weight: 500; }
+  .proof .tlink:hover, .proof .tlink:focus-visible { color: var(--on-dark); }
+  .proof :focus-visible { outline-color: var(--on-dark); }
+</style>

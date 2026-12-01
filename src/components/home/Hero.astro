@@ -18,8 +18,6 @@ const ids = ORDER.filter((id) => !['metricas', 'espanol', 'dsa'].includes(id)).s
 const name = h.eyebrow.split('·')[0].trim();
 // La línea pequeña muestra solo el rol: el nombre ya va en grande debajo.
 const role = h.eyebrow.split('·').slice(1).join('·').trim();
-// "(internal data)" se separa para mostrarlo como nota al pie.
-const split = (k: string) => { const m = k.match(/^(.*?)\s*(\([^)]*\))$/); return m ? [m[1], m[2]] : [k, '']; };
 ---
 {tunnel ? <HeroTunnel lang={lang} /> : (
 <section class="hero band-dark" aria-labelledby="hero-h1" data-dark>
@@ -48,23 +46,6 @@ const split = (k: string) => { const m = k.match(/^(.*?)\s*(\([^)]*\))$/); retur
 
 <section class="proof band-dark" aria-label={lang === 'es' ? 'Resultados' : 'Results'}>
   <div class="wrap">
-    <ul class="proof-stats">
-      {h.stats.map((s) => {
-        const [k, note] = split(s.k);
-        return (
-          <li data-fade>
-            <span class="ps-v tnum">{s.v}{note && <span class="ps-ast" aria-hidden="true">*</span>}</span>
-            <span class="ps-k">{k}{note && <span class="sr-only"> {note}</span>}</span>
-          </li>
-        );
-      })}
-    </ul>
-    <div class="proof-foot">
-      <p class="proof-note" aria-hidden="true">{lang === 'es' ? '* Datos internos de silBe' : '* Internal silBe data'}</p>
-      <p class="proof-press">
-        <a class="tlink under" href={LINKS.forbes} target="_blank" rel="noopener">{h.press} ↗<span class="sr-only"> {ui.newTab}</span></a>
-      </p>
-    </div>
     <nav class="proof-cta" aria-label={lang === 'es' ? 'Contacto y perfiles' : 'Contact and profiles'}>
       <a class="pc pc-pri" href={`mailto:${EMAIL}`} aria-label={ui.ctaLabel} data-cta="email-hero"><SocialIcon name="email" /><span>{h.primary}</span></a>
       <a class="pc" href={LINKS.linkedin} target="_blank" rel="noopener" aria-label={h.linkedinLabel} data-cta="linkedin-hero"><SocialIcon name="linkedin" /><span>LinkedIn</span></a>
@@ -169,30 +150,11 @@ const split = (k: string) => { const m = k.match(/^(.*?)\s*(\([^)]*\))$/); retur
 
   /* ---------- Franja de pruebas ---------- */
   .proof { padding-block: var(--sec-y); }
-  /* Móvil: cifras un poco más pequeñas y con más aire entre bloques, para que cada una se lea como unidad. */
-  .proof-stats { display: grid; gap: 44px; }
-  @media (min-width: 768px) { .proof-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 30px; } }
-  /* Cifras centradas en su columna; todo el texto en blanco, la nota "(datos internos)" solo más pequeña. */
-  .proof-stats li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
-  .ps-v { font: 400 40px/1 var(--f-logo); letter-spacing: -0.02em; color: #fff; }
-  .ps-ast { font: 400 .5em/1 var(--f-sans); vertical-align: super; margin-left: 2px; color: #ffffffb3; }
-  @media (min-width: 768px) { .ps-v { font-size: 48px; } }
-  .ps-k { font: 400 var(--t-sm)/1.5 var(--f-sans); color: #fff; max-width: 32ch; }
-  /* Pie de las cifras: la nota del asterisco y la fuente de Forbes. Centradas en móvil; en escritorio, nota a la izquierda y Forbes a la derecha. */
-  .proof-foot { margin-top: clamp(36px, 3vw, 40px); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
-  .proof-note { font: 400 var(--t-xs)/1.5 var(--f-sans); color: #fff; }
-  .proof-press { font: 400 var(--t-sm)/1.5 var(--f-sans); color: #fff; }
-  @media (min-width: 768px) {
-    .proof-foot { flex-direction: row; justify-content: space-between; align-items: baseline; text-align: left; }
-    .proof-press { text-align: right; }
-  }
-  .proof-press .tlink { color: #fff; }
-  .proof-press .tlink { font-weight: 500; }
   /* Fila de contacto: el correo manda (violeta); perfiles iguales entre sí, con su marca. */
   /* Móvil: el correo a todo el ancho; LinkedIn, GitHub y Behance debajo, en una fila de tres más pequeños. */
   .proof-cta {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
-    margin: clamp(40px, 4.5vw, 64px) auto 0;
+    margin: 0 auto;
   }
   .proof-cta .pc-pri { grid-column: 1 / -1; }
   @media (max-width: 767px) {
