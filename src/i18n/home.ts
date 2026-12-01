@@ -40,7 +40,7 @@ export interface HomeText {
     milestones: { date: string; place: string; role: string }[];
     stackLabel: string; stack: string[];
     langLabel: string; langs: { n: string; l: string }[];
-    linkedin: string; cv: string; cvLabel: string; photoAlt: string;
+    linkedin: string; photoAlt: string;
   };
   footer: {
     eyebrow: string; title: string; button: string; pills: string[]; tools: string;
@@ -151,8 +151,6 @@ const en: HomeText = {
     stackLabel: 'Stack',
     stack: ['Claude Code', 'Supabase · SQL', 'Shopify', 'Figma · Framer', 'Adobe Illustrator', 'GA4 · GTM', 'PostHog', 'Klaviyo · Mailchimp · Kit', 'Meta & Google Ads strategy'],
     linkedin: 'LinkedIn',
-    cv: 'Download CV',
-    cvLabel: 'Download my CV (PDF, English)',
     photoAlt: 'Portrait of Santiago Cardona Ortiz',
   },
   footer: {
@@ -275,8 +273,6 @@ const es: HomeText = {
     stackLabel: 'Herramientas',
     stack: ['Claude Code', 'Supabase · SQL', 'Shopify', 'Figma · Framer', 'Adobe Illustrator', 'GA4 · GTM', 'PostHog', 'Klaviyo · Mailchimp · Kit', 'Estrategia en Meta y Google Ads'],
     linkedin: 'LinkedIn',
-    cv: 'Descargar CV',
-    cvLabel: 'Descargar mi CV (PDF, en inglés)',
     photoAlt: 'Retrato de Santiago Cardona Ortiz',
   },
   footer: {
