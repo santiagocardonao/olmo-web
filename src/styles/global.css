@@ -160,12 +160,10 @@ table { border-collapse: collapse; }
 
 /* ---------- Tipografía ---------- */
 em.s {
-  font-family: var(--f-serif);
-  font-style: italic;
-  font-weight: 400;
+  /* Énfasis: misma sans y mismo peso del titular, solo cambia el color (antes era serif cursiva). */
+  font-style: normal;
+  font-weight: inherit;
   color: var(--violeta);
-  letter-spacing: -0.01em;
-  padding-right: 0.04em;
 }
 .logo-word { font-family: var(--f-logo); font-weight: 400; letter-spacing: -0.01em; line-height: 1; }
 .nw { white-space: nowrap; }
