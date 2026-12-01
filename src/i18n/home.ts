@@ -90,8 +90,8 @@ const en: HomeText = {
   },
   clients: { label: "Brands I've grown or built for since 2017", aria: 'Brands I have worked with' },
   big: {
-    h2: 'I experiment before I assume it will work.',
-    body: 'Every change starts as a hypothesis with a number attached. I set up the tracking, test, read the result and keep what wins.\nCuriosity is what separates someone good from someone excellent.',
+    h2: 'Everything can improve once you ask the right question.',
+    body: 'I form a hypothesis, build, test, measure and keep what works.',
     steps: [
       { t: 'Hypothesis', d: 'Where the funnel leaks and what should move.' },
       { t: 'Experiment', d: 'A/B test or staged rollout on real buyers.' },
@@ -212,8 +212,8 @@ const es: HomeText = {
   },
   clients: { label: 'Marcas con las que he trabajado desde 2017', aria: 'Marcas con las que he trabajado' },
   big: {
-    h2: 'Pruebo antes de dar por hecho que funciona.',
-    body: 'Cada cambio arranca como una hipótesis con una cifra concreta. Monto la medición, pruebo, leo el resultado y me quedo con lo que gana.\nLa curiosidad es lo que separa a alguien bueno de alguien excelente.',
+    h2: 'Todo se puede mejorar si haces la pregunta correcta.',
+    body: 'Planteo una hipótesis, construyo, pruebo, mido y me quedo con lo que funciona.',
     steps: [
       { t: 'Hipótesis', d: 'En qué parte del funnel se pierden ventas y qué debería moverse.' },
       { t: 'Experimento', d: 'Prueba A/B o lanzamiento por etapas con compradores reales.' },
