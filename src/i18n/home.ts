@@ -155,7 +155,7 @@ const en: HomeText = {
   },
   footer: {
     eyebrow: 'Available for work',
-    title: 'Need growth, CRO or a *product builder*?',
+    title: "Think we'd make a good *team*?",
     button: 'Email me',
     pills: ['Work', 'AI builds', 'About', 'Terms', 'Privacy'],
     tools: 'AI tools I built →',
@@ -277,7 +277,7 @@ const es: HomeText = {
   },
   footer: {
     eyebrow: 'Disponible actualmente',
-    title: '¿Buscas a alguien para growth, CRO o *producto*?',
+    title: '¿Hacemos buen *equipo*?',
     button: 'Escríbeme',
     pills: ['Trabajo', 'IA', 'Sobre mí', 'Términos', 'Privacidad'],
     tools: 'Herramientas de IA que construí →',
