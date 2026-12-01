@@ -61,7 +61,7 @@ const en: HomeText = {
   },
   ui: {
     skip: 'Skip to content',
-    closed: 'Available for work · Growth, CRO & AI · Medellín, Colombia (UTC-5)',
+    closed: 'Available for work · Medellín, Colombia (UTC-5) · Remote',
     logoLabel: 'Santiago Cardona, go to home',
     logoName: 'Santiago Cardona',
     nav: ['Work', 'AI builds', 'About', 'Contact'],
@@ -183,7 +183,7 @@ const es: HomeText = {
   },
   ui: {
     skip: 'Saltar al contenido',
-    closed: 'Disponible actualmente · Growth, CRO e IA · Medellín, Colombia (UTC-5)',
+    closed: 'Disponible actualmente · Medellín, Colombia (UTC-5) · Remoto',
     logoLabel: 'Santiago Cardona, ir al inicio',
     logoName: 'Santiago Cardona',
     nav: ['Trabajo', 'IA', 'Sobre mí', 'Contacto'],
