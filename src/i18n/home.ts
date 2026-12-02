@@ -17,7 +17,7 @@ export interface HomeText {
   };
   hero: {
     eyebrow: string; h1: string; sub: string;
-    stats: { v: string; k: string }[]; press: string;
+    stats: { v: string; k: string }[];
     primary: string; secondary: string;
     linkedinLabel: string; githubLabel: string;
   };
@@ -78,11 +78,10 @@ const en: HomeText = {
     h1: 'I grow subscription and e-commerce revenue, and I build the *funnel* myself.',
     sub: '8 years running launches, checkouts, paywalls and pricing, and I build the sites and apps myself, full stack, with AI.',
     stats: [
-      { v: 'USD 800k', k: 'in the first launch of a product with no prior revenue, silBe, Dec 2020 (internal data)' },
-      { v: '3% → 4%', k: 'purchase conversion at silBe, after the funnel changes (internal data)' },
-      { v: 'USD 29 → 39', k: 'monthly price, with no rise in churn (internal data)' },
+      { v: '+USD 50M', k: 'in revenue generated with my strategies and creations' },
+      { v: '+150', k: 'websites and apps I have worked on' },
+      { v: '+300', k: 'brands I have collaborated with, from 2017 to today' },
     ],
-    press: 'First week: USD 400k and 5,000 subscribers (Forbes Colombia, 2021). Whole launch: USD 800k (internal data).',
     primary: 'Email me',
     secondary: 'See my work',
     linkedinLabel: 'Santiago Cardona on LinkedIn (opens in a new tab)',
@@ -200,11 +199,10 @@ const es: HomeText = {
     h1: 'Hago crecer los ingresos de suscripciones y e-commerce, y el *funnel* lo construyo yo.',
     sub: '8 años a cargo de lanzamientos, checkouts, paywalls y precios, y los sitios y apps los construyo yo, full stack, con IA.',
     stats: [
-      { v: 'USD 800k', k: 'en el primer lanzamiento de un producto que no generaba ingresos, silBe, dic. 2020 (dato interno)' },
-      { v: '3 % → 4 %', k: 'de conversión a compra en silBe, tras los cambios al funnel (dato interno)' },
-      { v: 'USD 29 → 39', k: 'de precio mensual, sin que subiera el churn (dato interno)' },
+      { v: '+USD 50M', k: 'facturados con mis estrategias y creaciones' },
+      { v: '+150', k: 'sitios web y apps intervenidos' },
+      { v: '+300', k: 'marcas con las que he colaborado, entre 2017 y hoy' },
     ],
-    press: 'Primera semana: USD 400k y 5.000 suscriptores (Forbes Colombia, 2021). Lanzamiento completo: USD 800k (dato interno).',
     primary: 'Escríbeme',
     secondary: 'Ver mi trabajo',
     linkedinLabel: 'LinkedIn de Santiago Cardona (se abre en otra pestaña)',
