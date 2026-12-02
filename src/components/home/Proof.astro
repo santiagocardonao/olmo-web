@@ -32,7 +32,7 @@ const split = (k: string) => { const m = k.match(/^(.*?)\s*(\([^)]*\))$/); retur
 </section>
 
 <style>
-  .proof { padding-block: 0 var(--sec-y); }
+  .proof { padding-block: var(--sec-y); }
   .proof-stats { display: grid; gap: 44px; }
   @media (min-width: 768px) { .proof-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 30px; } }
   /* Cifras centradas en su columna; todo el texto en blanco, la nota "(datos internos)" solo más pequeña. */
