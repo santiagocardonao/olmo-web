@@ -6,7 +6,7 @@ const { lang } = Astro.props;
 const h = HOME[lang].hero;
 const ui = HOME[lang].ui;
 /**
- * Cifras de trayectoria como tarjetas: ícono arriba, cifra grande, texto debajo.
+ * Cifras de trayectoria como tarjetas centradas: ícono arriba, cifra grande, texto debajo.
  * Cada cifra se parte en prefijo, número y sufijo ("+USD 50M" → "+USD ", 50, "M") y el número
  * gira como un odómetro al entrar en pantalla: una columna 0 a 9 por dígito.
  */
@@ -14,13 +14,13 @@ const parts = (v: string) => {
   const m = v.match(/^(\D*)(\d+)(\D*)$/);
   return m ? { pre: m[1], num: m[2], suf: m[3] } : { pre: v, num: '', suf: '' };
 };
-// Íconos de trazo (estilo Lucide): crecimiento, pantalla y móvil, apretón de manos.
+// Íconos de Phosphor (duotono, viewBox 256): gráfica al alza, dispositivos, apretón de manos.
+// La capa clara (opacity .2) da el relleno suave; el trazo va en el lila de Olmo.
 const ICONS = [
-  `<path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/>`,
-  `<path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/><path d="M10 19v-3.96 3.15"/><path d="M7 19h5"/><rect width="6" height="10" x="16" y="12" rx="2"/>`,
-  `<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/>`,
+  `<path d="M224,64V208H32V48H208A16,16,0,0,1,224,64Z" opacity="0.2"/><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V156.69l50.34-50.35a8,8,0,0,1,11.32,0L128,132.69,180.69,80H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V91.31l-58.34,58.35a8,8,0,0,1-11.32,0L96,123.31l-56,56V200H224A8,8,0,0,1,232,208Z"/>`,
+  `<path d="M200,64V80H176a16,16,0,0,0-16,16v80H40a16,16,0,0,1-16-16V64A16,16,0,0,1,40,48H184A16,16,0,0,1,200,64Z" opacity="0.2"/><path d="M224,72H208V64a24,24,0,0,0-24-24H40A24,24,0,0,0,16,64v96a24,24,0,0,0,24,24H152v8a24,24,0,0,0,24,24h48a24,24,0,0,0,24-24V96A24,24,0,0,0,224,72ZM40,168a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H184a8,8,0,0,1,8,8v8H176a24,24,0,0,0-24,24v72Zm192,24a8,8,0,0,1-8,8H176a8,8,0,0,1-8-8V96a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8Zm-96,16a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h40A8,8,0,0,1,136,208Zm80-96a8,8,0,0,1-8,8H192a8,8,0,0,1,0-16h16A8,8,0,0,1,216,112Z"/>`,
+  `<path d="M200,152l-40,40L96,176,40,136,72.68,70.63,128,56l55.32,14.63L183.6,72H144L98.34,116.29a8,8,0,0,0,1.38,12.42C117.23,139.9,141,139.13,160,120Z" opacity="0.2"/><path d="M254.3,107.91,228.78,56.85a16,16,0,0,0-21.470-7.15L182.44,62.13,130.05,48.27a8.14,8.14,0,0,0-4.1,0L73.560,62.13,48.69,49.7a16,16,0,0,0-21.47,7.15L1.7,107.9a16,16,0,0,0,7.15,21.47l27,13.51,55.49,39.630a8.06,8.06,0,0,0,2.71,1.25l64,16a8,8,0,0,0,7.6-2.1l55.07-55.08,26.42-13.21a16,16,0,0,0,7.15-21.46Zm-54.89,33.37L165,113.72a8,8,0,0,0-10.68.61C136.51,132.27,116.66,130,104,122L147.24,80h31.81l27.21,54.41ZM41.53,64,62,74.22,36.43,125.27,16,115.06Zm116,119.13L99.42,168.61l-49.2-35.14,28-56L128,64.28l9.8,2.59-45,43.68-.08.09a16,16,0,0,0,2.72,24.81c20.56,13.13,45.37,11,64.91-5L188,152.66Zm62-57.87-25.52-51L214.47,64,240,115.06Zm-87.75,92.67a8,8,0,0,1-7.75,6.060,8.13,8.13,0,0,1-1.95-.24L80.41,213.33a7.89,7.89,0,0,1-2.71-1.25L51.35,193.26a8,8,0,0,1,9.3-13l25.11,17.94L126,208.24A8,8,0,0,1,131.82,217.94Z"/>`,
 ];
-const TONES = ['t1', 't2', 't3'];
 ---
 <!-- Cifras de trayectoria: van dentro del hero, debajo de los botones de contacto, con la nota de Forbes sobre silBe. -->
 <div class="proof-figs">
@@ -28,8 +28,8 @@ const TONES = ['t1', 't2', 't3'];
     {h.stats.map((s, i) => {
       const p = parts(s.v);
       return (
-        <li class={`ps-card ${TONES[i % 3]}`} data-fade>
-          <svg class="ps-ic" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" set:html={ICONS[i % 3]} />
+        <li class="ps-card" data-fade>
+          <svg class="ps-ic" viewBox="0 0 256 256" width="44" height="44" aria-hidden="true" set:html={ICONS[i % 3]} />
           <span class="sr-only">{s.v}</span>
           <span class="ps-v" aria-hidden="true" data-odo>
             {p.pre && <span class="ps-aff">{p.pre}</span>}
@@ -57,23 +57,39 @@ const TONES = ['t1', 't2', 't3'];
   @media (min-width: 640px) { .proof-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 900px) { .proof-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-  /* Tarjeta: borde y fondo tintados del mismo tono, como la versión oscura de la referencia. */
+  /* Tarjeta con la misma luz del hero: halo violeta suave arriba y la retícula de puntos, que se desvanece hacia los bordes. */
   .ps-card {
-    --c: #a970ff;
-    display: flex; flex-direction: column; align-items: flex-start; text-align: left;
-    padding: 28px 24px; border-radius: 12px;
-    border: 1px solid color-mix(in srgb, var(--c) 32%, transparent);
-    background: color-mix(in srgb, var(--c) 14%, transparent);
+    --c: #c4a5ff;
+    position: relative; isolation: isolate; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 36px 24px 32px; border-radius: 16px;
+    border: 1px solid rgba(139, 92, 246, .22);
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(109, 40, 217, .30) 0%, rgba(109, 40, 217, .08) 45%, transparent 75%),
+      #141217;
+    transition: scale .35s var(--ease-out), border-color .35s var(--ease-out), box-shadow .35s var(--ease-out);
   }
-  .ps-card.t1 { --c: #a970ff; }
-  .ps-card.t2 { --c: #c4a5ff; }
-  .ps-card.t3 { --c: #7c3aed; }
-  .ps-ic { width: 40px; height: 40px; margin-bottom: 28px; fill: none; stroke: var(--c); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .ps-card::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px) 0 0 / 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, #000 30%, transparent 100%);
+            mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, #000 30%, transparent 100%);
+  }
+  /* Hover: crece a 1.1x por encima de sus vecinas. Se usa "scale" y no "transform" para no pisar la animación de entrada. */
+  @media (hover: hover) and (pointer: fine) {
+    .ps-card:hover {
+      scale: 1.1; z-index: 2;
+      border-color: rgba(169, 112, 255, .5);
+      box-shadow: 0 30px 60px -24px rgba(109, 40, 217, .55);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { .ps-card { transition: none; } .ps-card:hover { scale: none; } }
+  .ps-ic { width: 44px; height: 44px; margin-bottom: 26px; fill: var(--c); }
 
   .ps-v { display: inline-flex; align-items: center; font: 400 48px/1 var(--f-logo); letter-spacing: -0.02em; color: #fff; }
   @media (min-width: 768px) { .ps-v { font-size: 52px; } }
   .ps-aff { white-space: pre; }
-  .ps-k { margin-top: 16px; font: 400 var(--t-base)/1.45 var(--f-sans); color: #ffffffcc; text-wrap: pretty; }
+  .ps-k { margin-top: 16px; max-width: 30ch; font: 400 var(--t-base)/1.45 var(--f-sans); color: #ffffffcc; text-wrap: pretty; }
 
   /* Odómetro: cada dígito es una ventana de 1em de alto y el ancho de su dígito final (así "150" no queda espaciado) que muestra una columna 0 a 9 (más un 0 para el giro de 9 a 0). */
   .odo { position: relative; display: inline-block; overflow-y: clip; overflow-x: visible; line-height: 1; }
