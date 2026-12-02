@@ -21,6 +21,7 @@ export const LINKS = {
   linkedin: 'https://www.linkedin.com/in/scardonaortiz',
   github: 'https://github.com/santiagocardonao',
   behance: 'https://www.behance.net/santiagcardona14',
+  instagram: 'https://www.instagram.com/santiagocard_/',
   forbes:
     'https://forbes.co/2021/02/07/forbes-life/10-influencers-fit/los-10-influencers-fit-de-forbes-silvana-araujo/',
 };

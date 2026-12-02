@@ -33,6 +33,7 @@ async function start() {
     ['a[href^="mailto:"]', 'email_click'],
     ['a[href*="linkedin.com/"]', 'linkedin_click'],
     ['a[href*="github.com/"]', 'github_click'],
+    ['a[href*="instagram.com/"]', 'instagram_click'],
     ['a[href*="wa.me/"]', 'whatsapp_click'],
   ];
   document.addEventListener('click', (e) => {
