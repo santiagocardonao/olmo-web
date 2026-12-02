@@ -200,7 +200,7 @@ const es: HomeText = {
     h1: 'Hago crecer los ingresos de suscripciones y e-commerce, y el *funnel* lo construyo yo.',
     sub: '8 años a cargo de lanzamientos, checkouts, paywalls y precios, y los sitios y apps los construyo yo, full stack, con IA.',
     stats: [
-      { v: '+USD 50M', k: 'facturados con mis estrategias y creaciones' },
+      { v: '+USD 50M', k: 'millones de dólares facturados con mis estrategias y creaciones' },
       { v: '+150', k: 'sitios web y apps intervenidos' },
       { v: '+300', k: 'marcas con las que he colaborado, entre 2017 y hoy' },
     ],
