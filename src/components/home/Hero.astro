@@ -7,6 +7,7 @@ import { LINKS, EMAIL, type Lang } from '../../config';
 import { HOME } from '../../i18n/home';
 import { emph } from '../../lib/util';
 import HeroTunnel from './HeroTunnel.astro';
+import Proof from './Proof.astro';
 interface Props { lang: Lang; tunnel?: boolean }
 const { lang, tunnel = false } = Astro.props;
 const h = HOME[lang].hero;
@@ -53,6 +54,7 @@ const role = h.eyebrow.split('·').slice(1).join('·').trim();
       <a class="pc" href={LINKS.behance} target="_blank" rel="noopener" aria-label={`Behance ${ui.newTab}`} data-cta="behance-hero"><SocialIcon name="behance" /><span>Behance</span></a>
     </nav>
     <p class="proof-more"><a class="tlink" href={r('portfolio', lang)}>{h.secondary} →</a></p>
+    <Proof lang={lang} />
   </div>
 </section>
 

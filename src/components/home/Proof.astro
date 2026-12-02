@@ -1,26 +1,28 @@
 ---
-import type { Lang } from '../../config';
+import { LINKS, type Lang } from '../../config';
 import { HOME } from '../../i18n/home';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const h = HOME[lang].hero;
+const ui = HOME[lang].ui;
 ---
-<!-- Cifras de trayectoria: van debajo de "Lo que hago", sobre el mismo fondo oscuro. -->
-<section class="proof band-dark" aria-label={lang === 'es' ? 'Resultados' : 'Results'} data-dark>
-  <div class="wrap">
-    <ul class="proof-stats">
-      {h.stats.map((s) => (
-        <li data-fade>
-          <span class="ps-v tnum">{s.v}</span>
-          <span class="ps-k">{s.k}</span>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
+<!-- Cifras de trayectoria: van dentro del hero, debajo de los botones de contacto, con la nota de Forbes sobre silBe. -->
+<div class="proof-figs">
+  <ul class="proof-stats" aria-label={lang === 'es' ? 'Resultados' : 'Results'}>
+    {h.stats.map((s) => (
+      <li data-fade>
+        <span class="ps-v tnum">{s.v}</span>
+        <span class="ps-k">{s.k}</span>
+      </li>
+    ))}
+  </ul>
+  <p class="proof-press" data-fade>
+    <a class="tlink under" href={LINKS.forbes} target="_blank" rel="noopener">{h.press} ↗<span class="sr-only"> {ui.newTab}</span></a>
+  </p>
+</div>
 
 <style>
-  .proof { padding-block: var(--sec-y); }
+  .proof-figs { margin-top: clamp(56px, 6vw, 88px); }
   .proof-stats { display: grid; gap: 44px; }
   @media (min-width: 768px) { .proof-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 30px; } }
   /* Cifras centradas en su columna, todo el texto en blanco. */
@@ -28,5 +30,7 @@ const h = HOME[lang].hero;
   .ps-v { font: 400 40px/1 var(--f-logo); letter-spacing: -0.02em; color: #fff; }
   @media (min-width: 768px) { .ps-v { font-size: 48px; } }
   .ps-k { font: 400 var(--t-sm)/1.5 var(--f-sans); color: #fff; max-width: 32ch; }
-  .proof :focus-visible { outline-color: var(--on-dark); }
+  .proof-press { margin-top: clamp(36px, 3vw, 44px); text-align: center; font: 500 var(--t-sm)/1.5 var(--f-sans); }
+  .proof-press .tlink { color: #fff; }
+  .proof-press .tlink:hover, .proof-press .tlink:focus-visible { color: var(--on-dark); }
 </style>

@@ -17,7 +17,7 @@ export interface HomeText {
   };
   hero: {
     eyebrow: string; h1: string; sub: string;
-    stats: { v: string; k: string }[];
+    stats: { v: string; k: string }[]; press: string;
     primary: string; secondary: string;
     linkedinLabel: string; githubLabel: string;
   };
@@ -82,6 +82,7 @@ const en: HomeText = {
       { v: '+150', k: 'websites and apps I have worked on' },
       { v: '+300', k: 'brands I have collaborated with, from 2017 to today' },
     ],
+    press: 'First week: USD 400k and 5,000 subscribers (Forbes Colombia, 2021). Whole launch: USD 800k (internal data).',
     primary: 'Email me',
     secondary: 'See my work',
     linkedinLabel: 'Santiago Cardona on LinkedIn (opens in a new tab)',
@@ -203,6 +204,7 @@ const es: HomeText = {
       { v: '+150', k: 'sitios web y apps intervenidos' },
       { v: '+300', k: 'marcas con las que he colaborado, entre 2017 y hoy' },
     ],
+    press: 'Primera semana: USD 400k y 5.000 suscriptores (Forbes Colombia, 2021). Lanzamiento completo: USD 800k (dato interno).',
     primary: 'Escríbeme',
     secondary: 'Ver mi trabajo',
     linkedinLabel: 'LinkedIn de Santiago Cardona (se abre en otra pestaña)',
